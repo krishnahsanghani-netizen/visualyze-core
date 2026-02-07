@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Name>Visualyze Apply Edits</Name>
+    <FullClassName>VisualyzePlugin.RevitEditApplier</FullClassName>
+    <Assembly>VisualyzePlugin.dll</Assembly>
+    <AddInId>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</AddInId>
+    <VendorId>Visualyze</VendorId>
+    <VendorDescription>Visualyze Inc. - VR to Revit Synchronization</VendorDescription>
+    <Description>Applies element movements made in VR back to the Revit model.</Description>
+    <Text>Apply VR Edits</Text>
+    <VisibilityMode>AlwaysVisible</VisibilityMode>
+  </AddIn>
+</RevitAddIns>

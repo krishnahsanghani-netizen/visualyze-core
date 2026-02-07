@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+
+# Unity StreamingAssets (models can be large)
+**/Assets/StreamingAssets/
+
+# Visual Studio / MSBuild
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.csproj.user
+*.pdb
+
+# Revit files
+*.rvt
+*.rfa
+*.rte
+
+# Test artifacts
+*.apk
+*.log
