@@ -1,6 +1,6 @@
 # Visualyze Prototype Workspace
 
-This repository contains the Visualyze Core-Loop MVP plus supporting assets and planning docs.
+This repository contains the Visualyze Core Program plus supporting assets and planning docs.
 
 ## Contents
 
