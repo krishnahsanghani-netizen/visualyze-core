@@ -1,27 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>VisualyzePlugin</AssemblyName>
     <RootNamespace>VisualyzePlugin</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit 2026</RevitInstallDir>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Revit API References - Adjust paths if Revit is installed elsewhere -->
+    <!-- Revit 2026 API references -->
     <Reference Include="RevitAPI">
-      <HintPath>C:\Program Files\Autodesk\Revit 2025\RevitAPI.dll</HintPath>
+      <HintPath>$(RevitInstallDir)\RevitAPI.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="RevitAPIUI">
-      <HintPath>C:\Program Files\Autodesk\Revit 2025\RevitAPIUI.dll</HintPath>
+      <HintPath>$(RevitInstallDir)\RevitAPIUI.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <!-- For JavaScriptSerializer JSON parsing -->
-    <Reference Include="System.Web.Extensions" />
   </ItemGroup>
 
   <!-- Copy .addin manifest to output -->
@@ -30,5 +30,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <Target Name="EnsureRevitApiAssembliesExist" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(RevitInstallDir)\RevitAPI.dll')"
+           Text="RevitAPI.dll was not found under '$(RevitInstallDir)'. Set the RevitInstallDir MSBuild property to your Revit 2026 install folder." />
+    <Error Condition="!Exists('$(RevitInstallDir)\RevitAPIUI.dll')"
+           Text="RevitAPIUI.dll was not found under '$(RevitInstallDir)'. Set the RevitInstallDir MSBuild property to your Revit 2026 install folder." />
+  </Target>
 
 </Project>
